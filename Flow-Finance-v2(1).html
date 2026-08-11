@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Flōw</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Flōw">
+<meta name="theme-color" content="#0a0a0d" id="theme-color-meta">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEk0lEQVR4nO3cQWoUYRCG4U5052I2OUIO5M5j6CancOPOlQcIgmTjwoOIGy9hQFAQdNEwNBkCTr6/qr76+33Wkpmufqm/4yS5OByuFuCpLqvfAHojIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCB5Xv0GXLx89f2sf393ex30Tnq52OevNp+by//YZ1I7CigimsfsJ6bJA8qM5jFzxzRnQA7dnJqypNkC8kxna7KM5gnIP52taTKaIaBe6WxNkFHvgPqms9U6o64BzZHOVtOM+gU0Xzpb7TJq9lnY3PUsDS+wzQZqN1lRl1XUYwPtrZ6lzyU3CKjLKIdrceHWR1iLCSZwPs58NxD1HDmPwjQg55GVsB2IY0C2w6rlORa7gDzHZMJwOF4BGQ7IjduIjAJyG40tq0G5BGQ1FH8+47IIyGccjZgMrT4gk0F05DC64oAcRtBa+QArAyq/+DnUjrH+CENrZQGxfgYqHGZNQNQzXNVICwKiniAlg+UZCJLsgFg/ofLHmxoQ9SRIHjJHGCR5AbF+0mSOmg0ESVJArJ9kaQNnA0GSERDrp0TO2NlAkIQHxPoplDD8Xfyl+meXy4f3h+QX/fzl98dPv5JfNF/sBmL9lIu+BTwDQRIYEOvHROiNYANBQkCQRAXE+WUl7nawgSAhIEgICJKQgHgAMhR0U3bxUcZZ3r77+fXbn+p30QZHGCQEBMn4gHgAshVxa9hAkBAQJAQECQFBQkCQDA6Ib8HMDb9B/E/0QzdvXuhf5PXN/Y/7v/rX8ccRBgkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUHCRxkP8UP1Z2EDQUJAkBAQJIMDuru9HvsFMdbwG8QGgoSAICEgSAgIEgKCZHxAfCNmK+LWsIEgISBICAiSkIB4DDIUdFPYQJAQECQEBElUQDwGWYm7HWwgSAgIksCAOMVMhN4INhAkF4fDVegL8EfvakWfA2wgSMID4kmoUMLw2UCQZATEEiqRM3Y2ECRJAbGEkqUNnA0ESV5ALKE0maNmA0GSGhBLKEHykLM3EA2Fyh8vRxgkBQGxhIKUDLZmA9HQcFUjLTvCaGigwmHyDARJZUAsoSFqx1i8gWhIVD7A+iOsfAR9OYyuPqDFYxDtmAzNIqDFZhxd+IzLJaDFaSjmrAZlFNBiNhpPbiPyCmjxG5AVw+HYBbRYjsmB51gcA1pch1XIdiCmAS3GI8vnPIrw343X7fm3653TWfluoCP/IQZpceENAlqajHKsLpfc4Ajb2sNx1iWdVY8NdNRruE/Q7gKbbaCj+VZRu3RWXQNazZFR03RWvQNa9c2odTqrGQJa9cpognRW8wS08s9omnRWswW08sxosnRWcwZ05FDSlN0cTR7QVmZMc0eztaOAtiJi2k80WzsN6NS5Se0zl1MEBEmzz8LghoAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKC5B9VHBTjHti2cgAAAABJRU5ErkJggg==">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ── THEMES ── */
+[data-theme="neon-nights"]{--bg:#0a0a0d;--surface:#151519;--surface2:#1d1d23;--border:#28282f;--accent:#ff6b57;--accent2:#d4f24c;--text:#f5f5f2;--muted:#84848c;--card1a:#1d1d23;--card1b:#28282f;--nav-bg:rgba(10,10,13,0.92);--stat1:#d7f24c;--stat2:#8fe36b;--stat3:#ff6f5e;--stat4:#2dd9c8;--statText:#000000;}
+[data-theme="citrus-light"]{--bg:#faf7f0;--surface:#ffffff;--surface2:#f1ede2;--border:#e5dfd0;--accent:#ff5a3c;--accent2:#a855f7;--text:#141311;--muted:#8a8478;--card1a:#2a2a35;--card1b:#141419;--nav-bg:rgba(255,255,255,0.92);--stat1:#ffd93d;--stat2:#ff5a8a;--stat3:#8f6bff;--stat4:#22c1a3;--statText:#000000;}
+[data-theme="deep-ocean"]{--bg:#050b18;--surface:#0b1626;--surface2:#122036;--border:#1c2f4a;--accent:#3b9eff;--accent2:#7c5cff;--text:#e8f1ff;--muted:#5f7a9e;--card1a:#122036;--card1b:#1c2f4a;--nav-bg:rgba(5,11,24,0.92);--stat1:#3ecbff;--stat2:#7c5cff;--stat3:#ff5f8f;--stat4:#3ddc97;--statText:#000000;}
+[data-theme="mono-noir"]{--bg:#000000;--surface:#0d0d0d;--surface2:#181818;--border:#2a2a2a;--accent:#ffffff;--accent2:#9a9a9a;--text:#ffffff;--muted:#707070;--card1a:#181818;--card1b:#2a2a2a;--nav-bg:rgba(0,0,0,0.92);--stat1:#f0f0f0;--stat2:#d0d0d0;--stat3:#b0b0b0;--stat4:#909090;--statText:#000000;}
+[data-theme="rose-blossom"]{--bg:#fff5f7;--surface:#ffffff;--surface2:#fde8ec;--border:#f6d0d8;--accent:#ff4d6d;--accent2:#c77dff;--text:#2b1218;--muted:#a67885;--card1a:#3d1a22;--card1b:#2b1218;--nav-bg:rgba(255,245,247,0.92);--stat1:#ffb3c1;--stat2:#ffd6a5;--stat3:#c9f2c7;--stat4:#b8c0ff;--statText:#000000;}
+[data-theme="forest-trail"]{--bg:#07120c;--surface:#0d1e14;--surface2:#152b1e;--border:#1f3d29;--accent:#4ade80;--accent2:#facc15;--text:#eafff2;--muted:#5f9271;--card1a:#152b1e;--card1b:#1f3d29;--nav-bg:rgba(7,18,12,0.92);--stat1:#bef264;--stat2:#4ade80;--stat3:#facc15;--stat4:#2dd4bf;--statText:#000000;}
+[data-theme="sunset-coral"]{--bg:#fff8f3;--surface:#ffffff;--surface2:#ffece1;--border:#ffd9c2;--accent:#ff6f3c;--accent2:#ff3c78;--text:#2b1608;--muted:#a3806c;--card1a:#2e1a12;--card1b:#1a0f08;--nav-bg:rgba(255,248,243,0.92);--stat1:#ffb37a;--stat2:#ff8fa3;--stat3:#c9a6ff;--stat4:#7fe0c4;--statText:#000000;}
+[data-theme="slate-pro"]{--bg:#f4f6f9;--surface:#ffffff;--surface2:#e9edf3;--border:#dbe2eb;--accent:#3d5afe;--accent2:#00bcd4;--text:#141b2e;--muted:#7a869a;--card1a:#1b2436;--card1b:#0e1420;--nav-bg:rgba(244,246,249,0.92);--stat1:#9fc9ff;--stat2:#b8f0d8;--stat3:#ffe08a;--stat4:#ffb8c9;--statText:#000000;}
+[data-theme="midnight-amber"]{--bg:#120d08;--surface:#1c140d;--surface2:#291d12;--border:#3a2a1a;--accent:#ffb84d;--accent2:#ff6b57;--text:#fdf1e3;--muted:#a68a6d;--card1a:#291d12;--card1b:#3a2a1a;--nav-bg:rgba(18,13,8,0.92);--stat1:#ffcf7a;--stat2:#ffab7a;--stat3:#ffe0a3;--stat4:#f2b880;--statText:#000000;}
+[data-theme="arctic-frost"]{--bg:#070d14;--surface:#0d1826;--surface2:#142335;--border:#1e3550;--accent:#5ad1ff;--accent2:#a5f3fc;--text:#eaf6ff;--muted:#6b8caa;--card1a:#142335;--card1b:#1e3550;--nav-bg:rgba(7,13,20,0.92);--stat1:#8fe3ff;--stat2:#a5f3fc;--stat3:#c9e8ff;--stat4:#7fd4ff;--statText:#000000;}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;max-width:430px;margin:0 auto;padding-bottom:90px;overflow-x:hidden;transition:background .3s,color .3s;}
+
+/* SETUP */
+#setup-screen{display:none;position:fixed;inset:0;z-index:500;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;padding:40px 32px;}
+#setup-screen.vis{display:flex;}
+.setup-logo{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;margin-bottom:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.setup-sub{color:var(--muted);font-size:14px;margin-bottom:40px;text-align:center;line-height:1.6;}
+.setup-step{width:100%;display:none;flex-direction:column;gap:12px;}
+.setup-step.vis{display:flex;}
+.setup-title{font-size:20px;font-weight:700;}
+.setup-hint{font-size:12px;color:var(--muted);}
+.setup-input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;color:var(--text);font-size:16px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;}
+.setup-input:focus{border-color:var(--accent);}
+
+/* PIN DOTS */
+.pin-dots{display:flex;gap:14px;justify-content:center;margin:20px 0;}
+.pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);background:transparent;transition:background .15s,border-color .15s;}
+.pin-dot.filled{background:var(--accent);border-color:var(--accent);}
+
+/* NUMPAD */
+.numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:280px;margin:0 auto;}
+.num-btn{aspect-ratio:1;border-radius:50%;border:none;background:var(--surface);color:var(--text);font-size:22px;font-weight:500;cursor:pointer;font-family:'Space Grotesk',sans-serif;display:flex;align-items:center;justify-content:center;transition:transform .1s,background .1s;-webkit-user-select:none;user-select:none;}
+.num-btn:active{transform:scale(.9);background:var(--surface2);}
+.num-btn.del{font-size:18px;background:transparent;color:var(--muted);}
+.num-btn.empty-btn{background:transparent;pointer-events:none;}
+
+/* PIN LOCK */
+#pin-lock{display:none;position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.85);backdrop-filter:blur(16px);align-items:center;justify-content:center;}
+#pin-lock.vis{display:flex;}
+.pin-box{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:32px 28px 28px;width:calc(100% - 48px);max-width:340px;display:flex;flex-direction:column;align-items:center;transition:transform .1s;}
+.pin-box-title{font-size:18px;font-weight:700;margin-bottom:4px;}
+.pin-box-sub{font-size:13px;color:var(--muted);}
+.pin-error{font-size:12px;color:#ef4444;min-height:16px;margin-top:6px;}
+
+/* TOPBAR */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 0;}
+.icon-btn{width:40px;height:40px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text);cursor:pointer;transition:transform .12s,background .15s;}
+.icon-btn:active{transform:scale(.9);background:var(--surface2);}
+.icon-btn svg{width:18px;height:18px;}
+.avatar-btn{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:transform .12s;}
+.avatar-btn:active{transform:scale(.9);}
+.greet-block{padding:18px 20px 0;}
+.greet-hello{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;letter-spacing:-.5px;}
+.greet-sub{font-size:13px;color:var(--muted);margin-top:4px;}
+
+/* QUICK ADD BAR */
+.quick-add-bar{width:100%;display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px 14px 14px 18px;margin-top:18px;cursor:pointer;color:var(--muted);font-size:14px;font-family:'Inter',sans-serif;transition:transform .12s,border-color .15s;}
+.quick-add-bar:active{transform:scale(.98);}
+.quick-add-icon{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+
+/* STAT GRID */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;}
+.stat-card{border-radius:24px;padding:18px;position:relative;overflow:hidden;color:var(--statText);min-height:112px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s;cursor:default;}
+.stat-card:active{transform:scale(.97);}
+.stat-card.s1{background:var(--stat1);}
+.stat-card.s2{background:var(--stat2);}
+.stat-card.s3{background:var(--stat3);}
+.stat-card.s4{background:var(--stat4);}
+.stat-badge{width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.82);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.stat-value{font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;margin-top:12px;letter-spacing:-.3px;}
+.stat-label{font-size:11px;font-weight:600;opacity:.72;margin-top:2px;}
+
+/* HOME BUDGET CARD */
+.home-budget-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;margin-top:18px;cursor:pointer;transition:transform .12s;}
+.home-budget-card:active{transform:scale(.98);}
+.hbc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.hbc-title{font-size:13px;font-weight:600;color:var(--muted);}
+.hbc-pct{font-size:13px;font-weight:700;}
+.hbc-amounts{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;}
+.hbc-spent{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;}
+.hbc-total{font-size:12px;color:var(--muted);}
+
+/* SEC TITLE ROW / FOLDER STACK ACCENT */
+.sec-title-row{display:flex;align-items:center;gap:10px;margin-top:24px;margin-bottom:12px;}
+.sec-title-row .sec-title{margin:0;}
+.folder-stack-mini{position:relative;width:22px;height:16px;flex-shrink:0;}
+.folder-stack-mini span{position:absolute;bottom:0;height:13px;border-radius:5px;}
+.folder-stack-mini span:nth-child(1){width:22px;background:var(--stat3);left:0;bottom:0;}
+.folder-stack-mini span:nth-child(2){width:17px;background:var(--stat2);left:2px;bottom:3px;}
+.folder-stack-mini span:nth-child(3){width:12px;background:var(--stat1);left:4px;bottom:6px;}
+.txn-card-wrap{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:6px;}
+
+/* SCREENS */
+.screen{display:none;padding:16px 20px;opacity:0;transform:translateX(24px);}
+.screen.active{display:block;}
+
+/* NAV */
+.nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:398px;background:var(--nav-bg);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:28px;display:flex;align-items:center;z-index:100;padding:8px;box-shadow:0 10px 34px rgba(0,0,0,.35);}
+.nav-item{flex:1;padding:10px 0;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;background:none;color:var(--muted);border-radius:20px;transition:color .2s,background .2s,transform .1s;}
+.nav-item:active{transform:scale(.88);}
+.nav-item.active{color:var(--statText);background:var(--stat1);}
+.nav-item svg{width:20px;height:20px;}
+.nav-add{flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 6px;border:none;background:none;transition:transform .1s;}
+.nav-add:active{transform:scale(.88);}
+.nav-add-icon{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35);margin-top:-16px;}
+
+/* CARDS */
+.cards-scroll{display:flex;gap:14px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none;scroll-snap-type:x mandatory;}
+.cards-scroll::-webkit-scrollbar{display:none;}
+.balance-card{flex-shrink:0;width:260px;height:170px;border-radius:22px;padding:20px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;cursor:default;transition:transform .15s;}
+.balance-card:active{transform:scale(.97);}
+.card-blob{position:absolute;right:-20px;top:-20px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.05);pointer-events:none;}
+.card-blob2{position:absolute;right:30px;bottom:-30px;width:75px;height:75px;border-radius:50%;background:rgba(255,255,255,.03);pointer-events:none;}
+.card-type{font-size:11px;color:rgba(255,255,255,.6);letter-spacing:1px;text-transform:uppercase;}
+.card-amount{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.5px;}
+.card-lkr{font-size:12px;font-weight:400;opacity:.7;margin-right:3px;}
+.card-footer{display:flex;justify-content:space-between;align-items:flex-end;}
+.card-last4{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:2px;}
+.seylan-logo{display:flex;align-items:center;gap:5px;}
+.seylan-x{width:20px;height:20px;background:#e8001e;clip-path:polygon(20% 0%,50% 38%,80% 0%,100% 20%,66% 50%,100% 80%,80% 100%,50% 62%,20% 100%,0% 80%,34% 50%,0% 20%);}
+.seylan-txt{font-size:12px;font-weight:700;letter-spacing:1px;color:white;}
+.visa-txt{font-style:italic;font-size:15px;font-weight:800;color:white;}
+.add-card-slot{flex-shrink:0;width:160px;height:170px;border-radius:22px;border:2px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;scroll-snap-align:start;transition:border-color .2s,transform .15s;color:var(--muted);font-size:13px;}
+.add-card-slot:active{transform:scale(.96);border-color:var(--accent);color:var(--accent);}
+
+/* NET BANNER */
+
+/* SECTION TITLE */
+.sec-title{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:12px;margin-top:22px;}
+
+/* QUICK ACTIONS */
+.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.qa-item{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;}
+.qa-icon{width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.82);border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .12s,background .15s;color:#fff;}
+.qa-item:active .qa-icon{transform:scale(.88);}
+.qa-label{font-size:11px;color:var(--muted);text-align:center;}
+
+/* TRANSACTIONS */
+.txn-list{display:flex;flex-direction:column;gap:2px;}
+.txn-item{display:flex;align-items:center;gap:14px;padding:12px 10px;border-radius:14px;transition:background .15s;}
+.txn-item:active{background:var(--surface);}
+.txn-icon{width:42px;height:42px;border-radius:13px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.txn-info{flex:1;min-width:0;}
+.txn-name{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.txn-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+.txn-badge{font-size:10px;padding:2px 6px;border-radius:10px;margin-left:5px;background:rgba(127,127,255,.15);color:var(--accent);}
+.txn-right{text-align:right;flex-shrink:0;}
+.txn-amount{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;}
+.txn-amount.out{color:#ef4444;}
+.txn-amount.in{color:#22c55e;}
+.txn-del{background:none;border:none;color:var(--border);cursor:pointer;font-size:14px;padding:2px 4px;border-radius:6px;transition:color .15s;display:block;margin-top:3px;margin-left:auto;}
+.txn-del:active{color:#ef4444;}
+
+/* FILTER */
+.filter-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+.filter-row::-webkit-scrollbar{display:none;}
+.filter-chip{flex-shrink:0;padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:background .15s,color .15s,transform .1s;}
+.filter-chip:active{transform:scale(.94);}
+.filter-chip.active{background:var(--accent);color:white;border-color:var(--accent);}
+
+/* CHART */
+.chart-wrap{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;}
+.chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.chart-title{font-size:16px;font-weight:600;}
+.period-tabs{display:flex;gap:4px;}
+.period-tab{font-size:11px;padding:4px 10px;border-radius:20px;border:none;cursor:pointer;font-family:'Inter',sans-serif;background:transparent;color:var(--muted);transition:background .15s,color .15s;}
+.period-tab.active{background:var(--accent);color:white;}
+.donut-wrap{display:flex;align-items:center;gap:20px;}
+.legend{display:flex;flex-direction:column;gap:10px;flex:1;}
+.legend-item{display:flex;align-items:center;gap:8px;}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.legend-name{font-size:12px;color:var(--muted);flex:1;}
+.legend-pct{font-size:12px;font-weight:600;}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:100px;margin-top:16px;}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;}
+.bar{width:100%;border-radius:6px 6px 0 0;position:relative;overflow:hidden;}
+.bar-fill{position:absolute;bottom:0;left:0;right:0;border-radius:6px 6px 0 0;}
+.bar-lbl{font-size:10px;color:var(--muted);}
+
+/* GOALS & BUDGETS */
+.goal-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:12px;transition:transform .12s;}
+.goal-card:active{transform:scale(.99);}
+.progress-bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.budget-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:12px;}
+.budget-bar{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;}
+.budget-fill{height:100%;border-radius:99px;}
+.bsafe{background:#22c55e;}.bwarn{background:#f59e0b;}.bover{background:#ef4444;}
+
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);align-items:flex-end;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal-sheet{background:var(--surface);border-radius:28px 28px 0 0;width:100%;max-width:430px;padding:8px 24px 44px;max-height:92vh;overflow-y:auto;}
+.modal-handle{width:40px;height:4px;background:var(--border);border-radius:99px;margin:10px auto 20px;}
+.modal-title{font-size:18px;font-weight:700;margin-bottom:20px;}
+
+/* INPUTS */
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;margin-top:14px;font-weight:500;}
+input,select{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--text);font-size:15px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none;}
+input:focus,select:focus{border-color:var(--accent);}
+select option{background:var(--surface2);}
+.amt-wrap{position:relative;}
+.amt-pfx{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;pointer-events:none;}
+.amt-wrap input{padding-left:46px;font-size:22px;font-weight:700;font-family:'Space Grotesk',sans-serif;}
+
+/* BUTTONS */
+.type-toggle{display:flex;background:var(--surface2);border-radius:14px;padding:4px;gap:4px;margin-bottom:20px;}
+.type-btn{flex:1;padding:10px;border-radius:10px;border:none;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;background:transparent;color:var(--muted);transition:background .2s,color .2s,transform .1s;}
+.type-btn:active{transform:scale(.96);}
+.type-btn.ae{background:#ef4444;color:white;}
+.type-btn.ai{background:#22c55e;color:white;}
+.submit-btn{width:100%;padding:16px;border-radius:16px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:16px;font-weight:700;cursor:pointer;margin-top:20px;font-family:'Inter',sans-serif;box-shadow:0 4px 20px rgba(0,0,0,.2);transition:transform .12s;}
+.submit-btn:active{transform:scale(.97);}
+.cancel-btn{width:100%;background:none;border:none;color:var(--muted);padding:14px;font-size:14px;cursor:pointer;font-family:'Inter',sans-serif;transition:color .15s;}
+.cancel-btn:active{color:var(--text);}
+.dashed-add{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--border);border-radius:18px;padding:18px;cursor:pointer;color:var(--muted);font-size:14px;background:none;width:100%;transition:border-color .2s,color .2s,transform .1s;}
+.dashed-add:active{transform:scale(.98);border-color:var(--accent);color:var(--accent);}
+.del-btn{background:none;border:none;color:var(--border);cursor:pointer;font-size:15px;padding:4px 6px;border-radius:8px;transition:color .15s;}
+.del-btn:active{color:#ef4444;}
+
+/* COLOR PICKER */
+.cprow{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+.cswatch{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:transform .12s,border-color .12s;}
+.cswatch:active{transform:scale(.88);}
+.cswatch.sel{border-color:white;transform:scale(1.15);}
+
+/* THEME PICKER */
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px;}
+.theme-swatch{border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .12s;display:flex;align-items:center;gap:10px;}
+.theme-swatch:active{transform:scale(.96);}
+.theme-swatch.sel{border-color:var(--accent);}
+.theme-dot{width:24px;height:24px;border-radius:50%;flex-shrink:0;}
+.theme-name{font-size:13px;font-weight:500;}
+.theme-swatch.custom-tile{border:2px dashed var(--border);background:var(--surface2)!important;}
+.custom-theme-box{margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;}
+.color-input{-webkit-appearance:none;appearance:none;width:100%;height:40px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);padding:3px;cursor:pointer;}
+.color-input::-webkit-color-swatch-wrapper{padding:0;}
+.color-input::-webkit-color-swatch{border:none;border-radius:8px;}
+
+/* SETTINGS */
+.settings-section{margin-bottom:24px;}
+.settings-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+.settings-item{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:8px;cursor:pointer;transition:background .15s,transform .1s;}
+.settings-item:active{transform:scale(.98);background:var(--surface2);}
+.settings-item-left{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:40px 20px;color:var(--muted);}
+.empty-state .ei{font-size:40px;display:block;margin-bottom:12px;}
+.empty-state p{font-size:14px;line-height:1.6;}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;color:var(--text);}
+.stat-label{font-size:12px;color:var(--muted);margin-bottom:6px;}
+.stat-val{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--text);}
+
+/* TOAST */
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 20px;font-size:14px;font-weight:500;z-index:300;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;pointer-events:none;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body data-theme="neon-nights">
+
+<!-- SETUP -->
+<div id="setup-screen">
+  <div class="setup-logo">Fl&#333;w</div>
+  <div class="setup-sub">Your personal finance tracker.<br>Let's get you set up.</div>
+  <div class="setup-step vis" id="ss1">
+    <div class="setup-title">What's your name?</div>
+    <div class="setup-hint">Fl&#333;w will use this to greet you.</div>
+    <div style="height:4px;"></div>
+    <input class="setup-input" id="setup-name" placeholder="e.g. Kavindu" maxlength="24" autocomplete="off">
+    <button class="submit-btn" onclick="setupNext()">Continue &rarr;</button>
+  </div>
+  <div class="setup-step" id="ss2">
+    <div class="setup-title">Set a 4-digit PIN</div>
+    <div class="setup-hint">Stored only on this device. Used to lock the app.</div>
+    <div class="pin-dots" id="setup-dots">
+      <div class="pin-dot" id="sd0"></div><div class="pin-dot" id="sd1"></div>
+      <div class="pin-dot" id="sd2"></div><div class="pin-dot" id="sd3"></div>
+    </div>
+    <div class="numpad" id="setup-numpad"></div>
+  </div>
+</div>
+
+<!-- PIN LOCK -->
+<div id="pin-lock">
+  <div class="pin-box" id="pin-box">
+    <div class="pin-box-title" id="pin-greeting">Welcome back</div>
+    <div class="pin-box-sub">Enter your PIN to continue</div>
+    <div class="pin-dots" id="lock-dots" style="margin:20px 0 4px;">
+      <div class="pin-dot" id="ld0"></div><div class="pin-dot" id="ld1"></div>
+      <div class="pin-dot" id="ld2"></div><div class="pin-dot" id="ld3"></div>
+    </div>
+    <div class="pin-error" id="pin-error"></div>
+    <div style="height:12px;"></div>
+    <div class="numpad" id="lock-numpad"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;">
+
+<div class="topbar">
+  <button class="icon-btn" onclick="navigate('settings')" aria-label="Settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="15" y2="18"/></svg>
+  </button>
+  <button class="avatar-btn" onclick="openModal('theme-modal')" aria-label="Appearance"><span id="avatar-initial">F</span></button>
+</div>
+<div class="greet-block">
+  <h1 class="greet-hello">Hello, <span id="top-name">there</span></h1>
+  <div class="greet-sub" id="top-greet">Welcome back!</div>
+</div>
+
+<!-- HOME -->
+<div class="screen active" id="screen-home">
+  <button class="quick-add-bar" onclick="openAddModal('expense')">
+    <span>Add a transaction</span>
+    <span class="quick-add-icon">&#43;</span>
+  </button>
+  <div class="stat-grid">
+    <div class="stat-card s1"><div class="stat-badge">&#128179;</div><div><div class="stat-value" id="stat-wallet">0</div><div class="stat-label">Wallet</div></div></div>
+    <div class="stat-card s2"><div class="stat-badge">&#8593;</div><div><div class="stat-value" id="stat-income">0</div><div class="stat-label">Income this mo.</div></div></div>
+    <div class="stat-card s3"><div class="stat-badge">&#8595;</div><div><div class="stat-value" id="stat-expense">0</div><div class="stat-label">Spent this mo.</div></div></div>
+    <div class="stat-card s4"><div class="stat-badge">&#128200;</div><div><div class="stat-value" id="stat-networth">0</div><div class="stat-label">Net Worth</div></div></div>
+  </div>
+  <div id="home-budget-card"></div>
+  <div id="home-goal-card"></div>
+  <div class="sec-title">Your accounts</div>
+  <div class="cards-scroll" id="cards-scroll"></div>
+  <div class="sec-title">Quick actions</div>
+  <div class="quick-actions">
+    <div class="qa-item" onclick="openAddModal('expense')"><div class="qa-icon">&#8722;</div><div class="qa-label">Expense</div></div>
+    <div class="qa-item" onclick="openAddModal('income')"><div class="qa-icon">&#43;</div><div class="qa-label">Income</div></div>
+    <div class="qa-item" onclick="navigate('goals')"><div class="qa-icon" style="position:relative;">&#127919;<span id="qa-goal-alert" style="display:none;position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid var(--bg);"></span></div><div class="qa-label">Goals</div></div>
+    <div class="qa-item" onclick="navigate('budget')"><div class="qa-icon" style="position:relative;">&#128202;<span id="qa-budget-alert" style="display:none;position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:#ef4444;border:2px solid var(--bg);"></span></div><div class="qa-label">Budget</div></div>
+  </div>
+  <div class="sec-title-row">
+    <div class="folder-stack-mini"><span></span><span></span><span></span></div>
+    <div class="sec-title">Recent transactions</div>
+  </div>
+  <div class="txn-card-wrap">
+    <div class="txn-list" id="recent-txn-list"></div>
+  </div>
+  <div id="see-all-btn" style="display:none;text-align:center;padding:12px 0;">
+    <button onclick="navigate('history')" style="background:none;border:1px solid var(--border);color:var(--muted);padding:8px 20px;border-radius:99px;font-size:13px;cursor:pointer;font-family:Inter,sans-serif;">See all</button>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div class="screen" id="screen-history">
+  <div style="font-size:20px;font-weight:700;margin-bottom:4px;">Transactions</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">All your money movements</div>
+  <div class="filter-row">
+    <button class="filter-chip active" onclick="filterTxns('all',this)">All</button>
+    <button class="filter-chip" onclick="filterTxns('expense',this)">Expenses</button>
+    <button class="filter-chip" onclick="filterTxns('income',this)">Income</button>
+    <button class="filter-chip" onclick="filterTxns('wallet',this)">Wallet</button>
+    <button class="filter-chip" onclick="filterTxns('seylan',this)">Seylan</button>
+  </div>
+  <div style="height:10px;"></div>
+  <div class="txn-card-wrap">
+    <div class="txn-list" id="all-txn-list"></div>
+  </div>
+</div>
+
+<!-- ANALYTICS -->
+<div class="screen" id="screen-analytics">
+  <div style="font-size:20px;font-weight:700;margin-bottom:4px;">Analytics</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">Where your money goes</div>
+  <div class="chart-wrap" style="margin-bottom:14px;">
+    <div class="chart-header">
+      <div class="chart-title">Spending by category</div>
+      <div class="period-tabs">
+        <button class="period-tab active" onclick="setPeriod('month',this)">Month</button>
+        <button class="period-tab" onclick="setPeriod('week',this)">Week</button>
+      </div>
+    </div>
+    <div class="donut-wrap">
+      <svg width="120" height="120" viewBox="0 0 120 120" id="donut-svg" style="flex-shrink:0;">
+        <circle cx="60" cy="60" r="48" fill="none" stroke="var(--surface2)" stroke-width="14"/>
+      </svg>
+      <div class="legend" id="donut-legend"><div style="color:var(--muted);font-size:13px;">Add expenses to see breakdown</div></div>
+    </div>
+  </div>
+  <div class="chart-wrap" style="margin-bottom:14px;">
+    <div class="chart-title" style="margin-bottom:16px;">Monthly spending</div>
+    <div class="bar-chart" id="bar-chart"></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Total spent</div><div class="stat-val" id="s-spent" style="color:#ef4444;">LKR 0</div></div>
+    <div class="stat-card"><div class="stat-label">Total income</div><div class="stat-val" id="s-income" style="color:#22c55e;">LKR 0</div></div>
+    <div class="stat-card"><div class="stat-label">Daily avg spend</div><div class="stat-val" id="s-avg">LKR 0</div></div>
+    <div class="stat-card"><div class="stat-label">Net this month</div><div class="stat-val" id="s-net">LKR 0</div></div>
+  </div>
+</div>
+
+<!-- GOALS -->
+<div class="screen" id="screen-goals">
+  <div style="font-size:20px;font-weight:700;margin-bottom:4px;">Savings Goals</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">Track what you're saving for</div>
+  <div id="goals-list"></div>
+  <button class="dashed-add" onclick="openModal('goal-modal')">&#43; Add new goal</button>
+</div>
+
+<!-- BUDGET -->
+<div class="screen" id="screen-budget">
+  <div style="font-size:20px;font-weight:700;margin-bottom:4px;">Budgets</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">Monthly spending limits</div>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px;">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Total budgeted this month</div>
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;" id="total-budgeted">LKR 0</div>
+    <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="total-used-label">Spent: LKR 0</div>
+  </div>
+  <div id="budget-list"></div>
+  <button class="dashed-add" onclick="openModal('budget-modal')">&#43; Add budget category</button>
+</div>
+
+<!-- SETTINGS -->
+<div class="screen" id="screen-settings">
+  <div style="font-size:20px;font-weight:700;margin-bottom:4px;">Settings</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:20px;">Manage your app</div>
+
+  <div class="settings-section">
+    <div class="settings-label">Account</div>
+    <div class="settings-item" onclick="openModal('name-modal')">
+      <div class="settings-item-left">&#128100; Change name</div>
+      <span id="s-name-val" style="font-size:13px;color:var(--muted);">&#8212;</span>
+    </div>
+    <div class="settings-item" onclick="openModal('pin-change-modal')">
+      <div class="settings-item-left">&#128274; Change PIN</div>
+      <span style="font-size:13px;color:var(--muted);">&#8226;&#8226;&#8226;&#8226;</span>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-label">Theme</div>
+    <div class="settings-item" onclick="openModal('theme-modal')">
+      <div class="settings-item-left">&#127775; Appearance</div>
+      <span id="s-theme-val" style="font-size:13px;color:var(--muted);">Dark Purple</span>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-label">Balances</div>
+    <div id="balance-settings-list"></div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-label">App</div>
+    <div class="settings-item" onclick="exportData()">
+      <div class="settings-item-left">&#128228; Export data (JSON)</div><span>&#8250;</span>
+    </div>
+    <div class="settings-item" onclick="clearAllData()" style="color:#ef4444;">
+      <div class="settings-item-left" style="color:#ef4444;">&#128465; Clear all data</div><span>&#8250;</span>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:20px;color:var(--muted);font-size:12px;">Fl&#333;w v1.0 &#8212; All data stored on this device only.</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-item active" id="nav-home" onclick="navigate('home')" aria-label="Home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+  </button>
+  <button class="nav-item" id="nav-history" onclick="navigate('history')" aria-label="History">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+  </button>
+  <button class="nav-add" onclick="openAddModal('expense')" aria-label="Add">
+    <div class="nav-add-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+  </button>
+  <button class="nav-item" id="nav-analytics" onclick="navigate('analytics')" aria-label="Analytics">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+  </button>
+  <button class="nav-item" id="nav-settings" onclick="navigate('settings')" aria-label="Settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  </button>
+</nav>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">New Transaction</div>
+    <div class="type-toggle">
+      <button class="type-btn ae" id="type-expense" onclick="setTxnType('expense')">Expense</button>
+      <button class="type-btn" id="type-income" onclick="setTxnType('income')">Income</button>
+    </div>
+    <label>Amount</label>
+    <div class="amt-wrap"><span class="amt-pfx">LKR</span><input type="number" id="txn-amount" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+    <label>Description</label>
+    <input type="text" id="txn-desc" placeholder="e.g. Lunch at Perera's">
+    <label>Category</label>
+    <select id="txn-cat">
+      <option value="Food &amp; Dining">&#127834; Food &amp; Dining</option>
+      <option value="Transport">&#128652; Transport</option>
+      <option value="Shopping">&#128717; Shopping</option>
+      <option value="Bills">&#128161; Bills &amp; Utilities</option>
+      <option value="Health">&#128138; Health</option>
+      <option value="Entertainment">&#127918; Entertainment</option>
+      <option value="Education">&#128218; Education</option>
+      <option value="Savings">&#128023; Savings</option>
+      <option value="Income">&#128176; Income</option>
+      <option value="Other">&#128230; Other</option>
+    </select>
+    <label>Account</label>
+    <select id="txn-source"></select>
+    <label>Date</label>
+    <input type="date" id="txn-date">
+    <label>Note (optional)</label>
+    <input type="text" id="txn-note" placeholder="Any extra details">
+    <button class="submit-btn" onclick="addTransaction()">Add Transaction</button>
+    <button class="cancel-btn" onclick="closeModal('add-modal')">Cancel</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="card-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Add a Card</div>
+    <label>Card nickname</label>
+    <input type="text" id="card-nick" placeholder="e.g. BOC Savings" maxlength="20">
+    <label>Last 4 digits</label>
+    <input type="text" id="card-last4" placeholder="0000" maxlength="4" inputmode="numeric">
+    <label>Current balance (LKR)</label>
+    <div class="amt-wrap"><span class="amt-pfx">LKR</span><input type="number" id="card-balance" placeholder="0.00" step="0.01" min="0"></div>
+    <label>Card colour</label>
+    <div class="cprow" id="card-color-picker"></div>
+    <button class="submit-btn" onclick="addCard()">Add Card</button>
+    <button class="cancel-btn" onclick="closeModal('card-modal')">Cancel</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="goal-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">New Savings Goal</div>
+    <label>Goal name</label>
+    <input type="text" id="goal-name" placeholder="e.g. New Phone">
+    <label>Target amount (LKR)</label>
+    <div class="amt-wrap"><span class="amt-pfx">LKR</span><input type="number" id="goal-target" placeholder="0.00"></div>
+    <label>Already saved (LKR)</label>
+    <div class="amt-wrap"><span class="amt-pfx">LKR</span><input type="number" id="goal-saved-inp" placeholder="0.00"></div>
+    <label>Emoji / Icon</label>
+    <input type="text" id="goal-emoji" placeholder="&#127919;" maxlength="2">
+    <button class="submit-btn" onclick="addGoal()">Save Goal</button>
+    <button class="cancel-btn" onclick="closeModal('goal-modal')">Cancel</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="budget-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">New Budget</div>
+    <label>Category</label>
+    <select id="budget-cat">
+      <option value="Food &amp; Dining">&#127834; Food &amp; Dining</option>
+      <option value="Transport">&#128652; Transport</option>
+      <option value="Shopping">&#128717; Shopping</option>
+      <option value="Bills">&#128161; Bills &amp; Utilities</option>
+      <option value="Health">&#128138; Health</option>
+      <option value="Entertainment">&#127918; Entertainment</option>
+      <option value="Education">&#128218; Education</option>
+      <option value="Other">&#128230; Other</option>
+    </select>
+    <label>Monthly limit (LKR)</label>
+    <div class="amt-wrap"><span class="amt-pfx">LKR</span><input type="number" id="budget-limit" placeholder="0.00"></div>
+    <button class="submit-btn" onclick="addBudget()">Set Budget</button>
+    <button class="cancel-btn" onclick="closeModal('budget-modal')">Cancel</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="name-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Change Name</div>
+    <label>Your name</label>
+    <input type="text" id="new-name-inp" placeholder="Enter name" maxlength="24">
+    <button class="submit-btn" onclick="changeName()">Save</button>
+    <button class="cancel-btn" onclick="closeModal('name-modal')">Cancel</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="pin-change-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Change PIN</div>
+    <label>Current PIN</label>
+    <input type="password" id="old-pin" placeholder="&#8226;&#8226;&#8226;&#8226;" maxlength="4" inputmode="numeric">
+    <label>New PIN</label>
+    <input type="password" id="new-pin" placeholder="&#8226;&#8226;&#8226;&#8226;" maxlength="4" inputmode="numeric">
+    <label>Confirm new PIN</label>
+    <input type="password" id="confirm-pin" placeholder="&#8226;&#8226;&#8226;&#8226;" maxlength="4" inputmode="numeric">
+    <button class="submit-btn" onclick="changePIN()">Update PIN</button>
+    <button class="cancel-btn" onclick="closeModal('pin-change-modal')">Cancel</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="balance-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="bal-title">Update Balance</div>
+    <label>New balance (LKR)</label>
+    <div class="amt-wrap"><span class="amt-pfx">LKR</span><input type="number" id="bal-input" placeholder="0.00" step="0.01" min="0"></div>
+    <button class="submit-btn" onclick="saveBalance()">Update</button>
+    <button class="cancel-btn" onclick="closeModal('balance-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- THEME MODAL -->
+<div class="modal-overlay" id="theme-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Choose Theme</div>
+    <div class="theme-grid" id="theme-grid"></div>
+    <div class="custom-theme-box" id="custom-theme-box">
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px;">Custom theme</div>
+      <div style="display:flex;gap:16px;align-items:center;">
+        <label style="flex:1;display:flex;flex-direction:column;gap:6px;margin:0;">
+          <span style="font-size:11px;color:var(--muted);text-transform:none;">Background</span>
+          <input type="color" id="custom-bg" value="#141019" class="color-input" oninput="previewCustomTheme()">
+        </label>
+        <label style="flex:1;display:flex;flex-direction:column;gap:6px;margin:0;">
+          <span style="font-size:11px;color:var(--muted);text-transform:none;">Accent</span>
+          <input type="color" id="custom-accent" value="#ff6b57" class="color-input" oninput="previewCustomTheme()">
+        </label>
+      </div>
+      <button class="submit-btn" style="margin-top:16px;padding:12px;font-size:14px;" onclick="applyCustomTheme()">Apply custom theme</button>
+    </div>
+    <div style="height:10px;"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══ STATE ═══
+const DS={name:'',pin:'',theme:'neon-nights',customColors:null,wallet:0,seylan:0,cards:[],transactions:[],goals:[],budgets:[]};
+let S={...DS};
+let txnType='expense',filter='all',period='month',setupBuf='',lockBuf='',balTarget=null;
+
+const CARD_COLORS=['#1e3a8a','#312e81','#164e63','#14532d','#7c2d12','#831843','#1e293b','#4c1d95'];
+let selColor=CARD_COLORS[0];
+
+const THEMES={
+  'neon-nights':{name:'Neon Nights',bg:'#0a0a0d',accent:'#ff6b57'},
+  'citrus-light':{name:'Citrus Light',bg:'#faf7f0',accent:'#ff5a3c'},
+  'deep-ocean':{name:'Deep Ocean',bg:'#0b1626',accent:'#3b9eff'},
+  'mono-noir':{name:'Mono Noir',bg:'#0d0d0d',accent:'#ffffff'},
+  'rose-blossom':{name:'Rose Blossom',bg:'#fff5f7',accent:'#ff4d6d'},
+  'forest-trail':{name:'Forest Trail',bg:'#0d1e14',accent:'#4ade80'},
+  'sunset-coral':{name:'Sunset Coral',bg:'#fff8f3',accent:'#ff6f3c'},
+  'slate-pro':{name:'Slate Pro',bg:'#f4f6f9',accent:'#3d5afe'},
+  'midnight-amber':{name:'Midnight Amber',bg:'#120d08',accent:'#ffb84d'},
+  'arctic-frost':{name:'Arctic Frost',bg:'#070d14',accent:'#5ad1ff'},
+};
+
+const CATS={'Food & Dining':{icon:'🍚',color:'#f59e0b'},'Transport':{icon:'🚌',color:'#3b82f6'},'Shopping':{icon:'🛍',color:'#ec4899'},'Bills':{icon:'💡',color:'#8b5cf6'},'Health':{icon:'💊',color:'#ef4444'},'Entertainment':{icon:'🎮',color:'#14b8a6'},'Education':{icon:'📚',color:'#f97316'},'Savings':{icon:'🐷',color:'#22c55e'},'Income':{icon:'💰',color:'#22c55e'},'Other':{icon:'📦',color:'#64748b'}};
+
+// ═══ PERSIST ═══
+function load(){try{const d=localStorage.getItem('flow1');if(d){S=JSON.parse(d);if(!S.cards)S.cards=[];if(!S.theme||(S.theme!=='custom'&&!THEMES[S.theme]))S.theme='neon-nights';if(S.theme==='custom'&&!S.customColors)S.theme='neon-nights';}}catch(e){}}
+function save(){localStorage.setItem('flow1',JSON.stringify(S));}
+
+// ═══ HELPERS ═══
+function fmt(n){return Number(n||0).toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtS(n){if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1000)return(n/1000).toFixed(0)+'K';return Math.round(n)+'';}
+function todayStr(){return new Date().toISOString().split('T')[0];}
+function relDate(d){const diff=Math.floor((new Date()-new Date(d))/86400000);if(diff===0)return'Today';if(diff===1)return'Yesterday';return new Date(d).toLocaleDateString('en-LK',{day:'numeric',month:'short'});}
+function greet(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening';}
+function toast(msg,col){const t=document.getElementById('toast');t.textContent=msg;t.style.color=col||'var(--text)';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});});
+
+// ═══ THEME ═══
+const CUSTOM_VARS=['bg','surface','surface2','border','accent','accent2','text','muted','card1a','card1b','navBg','stat1','stat2','stat3','stat4','statText'];
+
+function applyTheme(t){
+  document.body.setAttribute('data-theme',t==='custom'?'':t);
+  S.theme=t;
+  if(t==='custom'&&S.customColors){
+    CUSTOM_VARS.forEach(k=>document.body.style.setProperty('--'+(k==='navBg'?'nav-bg':k),S.customColors[k]));
+  }else{
+    CUSTOM_VARS.forEach(k=>document.body.style.removeProperty('--'+(k==='navBg'?'nav-bg':k)));
+  }
+  const meta=document.getElementById('theme-color-meta');
+  const bgVal=t==='custom'&&S.customColors?S.customColors.bg:(THEMES[t]?THEMES[t].bg:'#0f0f14');
+  if(meta)meta.content=bgVal;
+  document.getElementById('s-theme-val').textContent=t==='custom'?'Custom':(THEMES[t]||{name:t}).name;
+}
+
+// Luminance-based readability check so swatch labels stay legible on any bg, light or dark.
+function relLum(hex){hex=hex.replace('#','');const r=parseInt(hex.substr(0,2),16)/255,g=parseInt(hex.substr(2,2),16)/255,b=parseInt(hex.substr(4,2),16)/255;const f=c=>c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
+function readableOn(bgHex){return relLum(bgHex)>0.5?'#141118':'#f0f0f5';}
+
+function hexToHsl(hex){hex=hex.replace('#','');let r=parseInt(hex.substr(0,2),16)/255,g=parseInt(hex.substr(2,2),16)/255,b=parseInt(hex.substr(4,2),16)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h,s,l=(mx+mn)/2;if(mx===mn){h=s=0;}else{const d=mx-mn;s=l>0.5?d/(2-mx-mn):d/(mx+mn);switch(mx){case r:h=(g-b)/d+(g<b?6:0);break;case g:h=(b-r)/d+2;break;default:h=(r-g)/d+4;}h/=6;}return[h*360,s*100,l*100];}
+function hslToHex(h,s,l){h/=360;s/=100;l/=100;let r,g,b;if(s===0){r=g=b=l;}else{const hue2rgb=(p,q,t)=>{if(t<0)t+=1;if(t>1)t-=1;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p;};const q=l<0.5?l*(1+s):l+s-l*s;const p=2*l-q;r=hue2rgb(p,q,h+1/3);g=hue2rgb(p,q,h);b=hue2rgb(p,q,h-1/3);}const toHex=x=>Math.round(x*255).toString(16).padStart(2,'0');return'#'+toHex(r)+toHex(g)+toHex(b);}
+
+function buildCustomTheme(bgHex,accentHex){
+  const isLight=relLum(bgHex)>0.5;
+  const[ah,as]=hexToHsl(accentHex);
+  const accent2=hslToHex((ah+40)%360,Math.max(as,55),58);
+  const surface=hslToHex(...(()=>{const[h,s,l]=hexToHsl(bgHex);return[h,s,isLight?Math.min(100,l+6):Math.min(100,l+5)];})());
+  const surface2=hslToHex(...(()=>{const[h,s,l]=hexToHsl(bgHex);return[h,s,isLight?Math.max(0,l-4):Math.min(100,l+9)];})());
+  const border=hslToHex(...(()=>{const[h,s,l]=hexToHsl(bgHex);return[h,Math.min(s,30),isLight?Math.max(0,l-12):Math.min(100,l+14)];})());
+  const text=isLight?'#17130f':'#f5f3ee';
+  const muted=hslToHex(ah,15,isLight?45:60);
+  const cardDark1=hslToHex(ah,Math.max(as,40),18);
+  const cardDark2=hslToHex(ah,Math.max(as,40),10);
+  const rgb=bgHex.replace('#','').match(/.{2}/g).map(x=>parseInt(x,16)).join(',');
+  const stat=(hueOff)=>hslToHex((ah+hueOff)%360,65,78);
+  return{bg:bgHex,surface,surface2,border,accent:accentHex,accent2,text,muted,card1a:cardDark1,card1b:cardDark2,navBg:`rgba(${rgb},0.92)`,stat1:stat(0),stat2:stat(70),stat3:stat(140),stat4:stat(210),statText:'#000000'};
+}
+
+function previewCustomTheme(){
+  const bg=document.getElementById('custom-bg').value,accent=document.getElementById('custom-accent').value;
+  const vars=buildCustomTheme(bg,accent);
+  document.body.setAttribute('data-theme','');
+  CUSTOM_VARS.forEach(k=>document.body.style.setProperty('--'+(k==='navBg'?'nav-bg':k),vars[k]));
+}
+function applyCustomTheme(){
+  const bg=document.getElementById('custom-bg').value,accent=document.getElementById('custom-accent').value;
+  S.customColors=buildCustomTheme(bg,accent);
+  applyTheme('custom');save();buildThemeGrid();
+  toast('&#127775; Custom theme applied!','var(--accent)');
+}
+
+function buildThemeGrid(){
+  const g=document.getElementById('theme-grid');
+  g.innerHTML=Object.entries(THEMES).map(([key,th])=>`
+    <div class="theme-swatch${S.theme===key?' sel':''}" style="background:${th.bg};border:2px solid ${S.theme===key?th.accent:'rgba(128,128,128,.2)'}" onclick="pickTheme('${key}',this)">
+      <div class="theme-dot" style="background:${th.accent};"></div>
+      <div class="theme-name" style="color:${readableOn(th.bg)}">${th.name}</div>
+    </div>
+  `).join('')+`
+    <div class="theme-swatch custom-tile${S.theme==='custom'?' sel':''}" style="border:2px solid ${S.theme==='custom'?'var(--accent)':'var(--border)'}" onclick="openModal('theme-modal')">
+      <div class="theme-dot" style="background:conic-gradient(from 0deg,#ff6b57,#d4f24c,#3b9eff,#ff6b57);"></div>
+      <div class="theme-name" style="color:var(--text)">Custom</div>
+    </div>
+  `;
+  if(S.customColors){document.getElementById('custom-bg').value=S.customColors.bg;document.getElementById('custom-accent').value=S.customColors.accent;}
+}
+
+function pickTheme(key,el){
+  applyTheme(key);save();
+  document.querySelectorAll('.theme-swatch').forEach(s=>{s.classList.remove('sel');if(!s.classList.contains('custom-tile'))s.style.borderColor='rgba(128,128,128,.2)';});
+  el.classList.add('sel');el.style.borderColor=THEMES[key].accent;
+  toast('&#127775; Theme applied!','var(--accent)');
+}
+
+// ═══ SETUP ═══
+function setupNext(){
+  const n=document.getElementById('setup-name').value.trim();
+  if(!n){toast('Enter your name','#ef4444');return;}
+  S.name=n;
+  document.getElementById('ss1').style.display='none';
+  document.getElementById('ss2').classList.add('vis');
+  buildNumpad('setup-numpad',setupPress,setupDel);
+}
+function setupPress(n){if(setupBuf.length>=4)return;setupBuf+=n;udSD();if(setupBuf.length===4){setTimeout(()=>{S.pin=setupBuf;save();document.getElementById('setup-screen').classList.remove('vis');launchApp();},280);}}
+function setupDel(){setupBuf=setupBuf.slice(0,-1);udSD();}
+function udSD(){for(let i=0;i<4;i++)document.getElementById('sd'+i).classList.toggle('filled',i<setupBuf.length);}
+
+// ═══ LOCK ═══
+function showLock(){
+  lockBuf='';udLD();
+  document.getElementById('pin-error').textContent='';
+  document.getElementById('pin-greeting').textContent='Welcome back, '+S.name+' \uD83D\uDC4B';
+  document.getElementById('pin-lock').classList.add('vis');
+  buildNumpad('lock-numpad',lockPress,lockDel);
+}
+function lockPress(n){if(lockBuf.length>=4)return;lockBuf+=n;udLD();if(lockBuf.length===4){setTimeout(()=>{if(lockBuf===S.pin){document.getElementById('pin-lock').classList.remove('vis');launchApp();}else{lockBuf='';udLD();document.getElementById('pin-error').textContent='Wrong PIN. Try again.';const b=document.getElementById('pin-box');b.style.transition='none';b.style.transform='translateX(10px)';setTimeout(()=>{b.style.transform='translateX(-10px)';},80);setTimeout(()=>{b.style.transition='transform .15s';b.style.transform='none';},160);}},100);}}
+function lockDel(){lockBuf=lockBuf.slice(0,-1);udLD();document.getElementById('pin-error').textContent='';}
+function udLD(){for(let i=0;i<4;i++)document.getElementById('ld'+i).classList.toggle('filled',i<lockBuf.length);}
+
+// ═══ NUMPAD ═══
+function buildNumpad(id,pFn,dFn){
+  const el=document.getElementById(id);
+  const ns=[1,2,3,4,5,6,7,8,9,'',0,'del'];
+  el.innerHTML=ns.map(n=>{
+    if(n==='')return'<div class="num-btn empty-btn"></div>';
+    if(n==='del')return`<div class="num-btn del" onclick="(${dFn.toString()})()">&#9003;</div>`;
+    return`<div class="num-btn" onclick="(${pFn.toString()})('${n}')">${n}</div>`;
+  }).join('');
+}
+
+// ═══ INIT ═══
+load();
+applyTheme(S.theme||'neon-nights');
+if(!S.name||!S.pin){document.getElementById('setup-screen').classList.add('vis');}
+else{showLock();}
+
+function launchApp(){
+  document.getElementById('app').style.display='block';
+  const home=document.getElementById('screen-home');
+  home.style.opacity='1';home.style.transform='translateX(0)';
+  udGreet();renderHome();renderSettingsBal();buildSourceSel();buildColorPicker();buildThemeGrid();
+}
+function udGreet(){
+  document.getElementById('top-name').textContent=S.name;
+  document.getElementById('top-greet').textContent=greet()+', welcome back \uD83D\uDC4B';
+  const av=document.getElementById('avatar-initial');if(av)av.textContent=(S.name||'F').charAt(0).toUpperCase();
+  document.getElementById('s-name-val').textContent=S.name;
+  document.getElementById('s-theme-val').textContent=S.theme==='custom'?'Custom':(THEMES[S.theme]||{name:S.theme}).name;
+}
+
+// ═══ NAVIGATION ═══
+function navigate(screen){
+  const prev=document.querySelector('.screen.active');
+  if(prev){prev.style.transition='opacity .18s ease,transform .18s ease';prev.style.opacity='0';prev.style.transform='translateX(-20px)';setTimeout(()=>{prev.classList.remove('active');prev.style.display='none';},180);}
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  setTimeout(()=>{
+    const el=document.getElementById('screen-'+screen);
+    el.style.display='block';el.style.opacity='0';el.style.transform='translateX(28px)';
+    el.classList.add('active');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition='opacity .22s ease,transform .22s ease';el.style.opacity='1';el.style.transform='translateX(0)';}));
+    const nav=document.getElementById('nav-'+screen);if(nav)nav.classList.add('active');
+    if(screen==='analytics')renderAnalytics();
+    if(screen==='goals')renderGoals();
+    if(screen==='budget')renderBudgets();
+    if(screen==='home')renderHome();
+    if(screen==='history')renderHistory();
+    if(screen==='settings'){renderSettingsBal();udGreet();buildThemeGrid();}
+  },prev?160:0);
+}
+
+// ═══ CARDS ═══
+function allAccounts(){return[{id:'wallet',label:'Wallet',balance:S.wallet},{id:'seylan',label:'Seylan',balance:S.seylan},...S.cards.map(c=>({id:'c'+c.id,label:c.nick,balance:c.balance}))];}
+
+function renderCards(){
+  const w=document.getElementById('cards-scroll');
+  let h='';
+  h+=`<div class="balance-card" style="background:linear-gradient(135deg,var(--card1a),var(--card1b));border:1px solid rgba(127,127,255,.2);">
+    <div class="card-blob"></div><div class="card-blob2"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;"><div class="card-type">Cash Wallet</div><span style="font-size:20px;">&#128155;</span></div>
+    <div class="card-amount"><span class="card-lkr">LKR</span>${fmt(S.wallet)}</div>
+    <div class="card-footer"><div style="font-size:12px;color:rgba(255,255,255,.45);">Available cash</div><div style="font-size:11px;color:rgba(255,255,255,.3);">&#8226;&#8226;&#8226;&#8226; &#8226;&#8226;&#8226;&#8226;</div></div>
+  </div>`;
+  h+=`<div class="balance-card" style="background:linear-gradient(135deg,#0f3460,#1a56b0);border:1px solid rgba(30,100,200,.4);">
+    <div class="card-blob"></div><div class="card-blob2"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div class="seylan-logo"><div class="seylan-x"></div><div class="seylan-txt">SEYLAN</div></div>
+      <div style="font-size:10px;color:rgba(255,255,255,.45);letter-spacing:1px;">SHOPPING ))))</div>
+    </div>
+    <div class="card-amount"><span class="card-lkr">LKR</span>${fmt(S.seylan)}</div>
+    <div class="card-footer"><div class="card-last4">&#8226;&#8226; 0708</div><div class="visa-txt">VISA</div></div>
+  </div>`;
+  S.cards.forEach(c=>{h+=`<div class="balance-card" style="background:linear-gradient(135deg,${c.color}bb,${c.color});border:1px solid rgba(255,255,255,.12);">
+    <div class="card-blob"></div><div class="card-blob2"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div class="card-type">${c.nick}</div>
+      <button onclick="deleteCard(${c.id})" style="background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:16px;padding:0;">&#10005;</button>
+    </div>
+    <div class="card-amount"><span class="card-lkr">LKR</span>${fmt(c.balance)}</div>
+    <div class="card-footer"><div class="card-last4">&#8226;&#8226;&#8226;&#8226; ${c.last4}</div></div>
+  </div>`;});
+  if(S.cards.length<2)h+=`<div class="add-card-slot" onclick="openModal('card-modal')"><div style="font-size:28px;">&#43;</div><div>Add card</div></div>`;
+  w.innerHTML=h;
+}
+
+function totalNet(){return S.wallet+S.seylan+S.cards.reduce((s,c)=>s+c.balance,0);}
+
+function renderHomeGoalCard(){
+  const wrap=document.getElementById('home-goal-card');
+  const alertDot=document.getElementById('qa-goal-alert');
+  if(!S.goals.length){wrap.innerHTML='';if(alertDot)alertDot.style.display='none';return;}
+  let totalTarget=0,totalSaved=0,anyReached=false;
+  S.goals.forEach(g=>{totalTarget+=g.target;totalSaved+=Math.min(g.target,g.saved);if(g.saved>=g.target)anyReached=true;});
+  const pct=totalTarget>0?Math.min(100,Math.round(totalSaved/totalTarget*100)):0;
+  const nearest=[...S.goals].sort((a,b)=>(b.saved/b.target)-(a.saved/a.target))[0];
+  wrap.innerHTML=`<div class="home-budget-card" onclick="navigate('goals')">
+    <div class="hbc-top"><span class="hbc-title">SAVINGS GOALS</span><span class="hbc-pct" style="color:var(--accent)">${pct}%</span></div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="hbc-amounts"><span class="hbc-spent">LKR ${fmtS(totalSaved)}</span><span class="hbc-total">of LKR ${fmtS(totalTarget)} saved &middot; ${nearest.emoji} ${nearest.name} closest</span></div>
+  </div>`;
+  if(alertDot)alertDot.style.display=anyReached?'block':'none';
+}
+
+function renderHomeBudgetCard(){
+  const wrap=document.getElementById('home-budget-card');
+  const alertDot=document.getElementById('qa-budget-alert');
+  if(!S.budgets.length){wrap.innerHTML='';if(alertDot)alertDot.style.display='none';return;}
+  const now=new Date();
+  let totalLimit=0,totalSpent=0,worst=0;
+  S.budgets.forEach(b=>{
+    const spent=S.transactions.filter(t=>t.type==='expense'&&t.cat===b.cat&&new Date(t.date).getMonth()===now.getMonth()&&new Date(t.date).getFullYear()===now.getFullYear()).reduce((s,t)=>s+t.amount,0);
+    totalLimit+=b.limit;totalSpent+=spent;
+    worst=Math.max(worst,b.limit>0?spent/b.limit:0);
+  });
+  const pct=totalLimit>0?Math.min(100,Math.round(totalSpent/totalLimit*100)):0;
+  const fc=pct>=100?'#ef4444':pct>=80?'#f59e0b':'var(--accent)';
+  wrap.innerHTML=`<div class="home-budget-card" onclick="navigate('budget')">
+    <div class="hbc-top"><span class="hbc-title">MONTHLY BUDGET</span><span class="hbc-pct" style="color:${fc}">${pct}%</span></div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${pct>=100?'#ef4444':pct>=80?'#f59e0b':'linear-gradient(90deg,var(--accent),var(--accent2))'}"></div></div>
+    <div class="hbc-amounts"><span class="hbc-spent">LKR ${fmtS(totalSpent)}</span><span class="hbc-total">of LKR ${fmtS(totalLimit)} spent</span></div>
+  </div>`;
+  if(alertDot)alertDot.style.display=worst>=0.8?'block':'none';
+}
+
+function renderHome(){
+  renderCards();
+  const net=totalNet();
+  const now=new Date();
+  const monthTxns=S.transactions.filter(t=>{const d=new Date(t.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();});
+  const inc=monthTxns.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+  const exp=monthTxns.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+  document.getElementById('stat-wallet').textContent=fmtS(S.wallet);
+  document.getElementById('stat-income').textContent=fmtS(inc);
+  document.getElementById('stat-expense').textContent=fmtS(exp);
+  document.getElementById('stat-networth').textContent=fmtS(net);
+  const r=S.transactions.slice(0,5);
+  document.getElementById('recent-txn-list').innerHTML=r.length?r.map(txnHTML).join(''):'<div class="empty-state"><span class="ei">&#128184;</span><p>No transactions yet.<br>Tap + to add one!</p></div>';
+  document.getElementById('see-all-btn').style.display=S.transactions.length>5?'block':'none';
+  renderHomeBudgetCard();
+  renderHomeGoalCard();
+}
+
+function srcLabel(src){if(src==='wallet')return'Wallet';if(src==='seylan')return'Seylan';const c=S.cards.find(x=>'c'+x.id===src);return c?c.nick:src;}
+
+function txnHTML(t){
+  const info=CATS[t.cat]||CATS['Other'];const sign=t.type==='expense'?'-':'+';const cls=t.type==='expense'?'out':'in';
+  return`<div class="txn-item"><div class="txn-icon">${info.icon}</div><div class="txn-info"><div class="txn-name">${t.desc}<span class="txn-badge">${srcLabel(t.source)}</span></div><div class="txn-sub">${t.cat} &middot; ${relDate(t.date)}</div></div><div class="txn-right"><div class="txn-amount ${cls}">${sign} ${fmt(t.amount)}</div><button class="txn-del" onclick="deleteTxn(${t.id})">&#128465;</button></div></div>`;
+}
+
+// ═══ TRANSACTIONS ═══
+function buildSourceSel(){const sel=document.getElementById('txn-source');sel.innerHTML=allAccounts().map(a=>`<option value="${a.id}">${a.label} — LKR ${fmt(a.balance)}</option>`).join('');}
+function openAddModal(type){buildSourceSel();setTxnType(type);document.getElementById('txn-date').value=todayStr();document.getElementById('txn-amount').value='';document.getElementById('txn-desc').value='';document.getElementById('txn-note').value='';openModal('add-modal');}
+function setTxnType(type){txnType=type;document.getElementById('type-expense').className='type-btn'+(type==='expense'?' ae':'');document.getElementById('type-income').className='type-btn'+(type==='income'?' ai':'');document.getElementById('txn-cat').value=type==='income'?'Income':'Food & Dining';}
+function addTransaction(){
+  const amount=parseFloat(document.getElementById('txn-amount').value);const desc=document.getElementById('txn-desc').value.trim();const cat=document.getElementById('txn-cat').value;const source=document.getElementById('txn-source').value;const date=document.getElementById('txn-date').value;const note=document.getElementById('txn-note').value.trim();
+  if(!amount||amount<=0){toast('Enter a valid amount','#ef4444');return;}if(!desc){toast('Add a description','#ef4444');return;}
+  function adj(src,amt,isExp){if(src==='wallet'){if(isExp){if(S.wallet<amt)toast('&#9888; Low balance!','#f59e0b');S.wallet=Math.max(0,S.wallet-amt);}else S.wallet+=amt;}else if(src==='seylan'){if(isExp){if(S.seylan<amt)toast('&#9888; Low balance!','#f59e0b');S.seylan=Math.max(0,S.seylan-amt);}else S.seylan+=amt;}else{const c=S.cards.find(x=>'c'+x.id===src);if(c){if(isExp){if(c.balance<amt)toast('&#9888; Low balance!','#f59e0b');c.balance=Math.max(0,c.balance-amt);}else c.balance+=amt;}}}
+  adj(source,amount,txnType==='expense');S.transactions.unshift({id:Date.now(),type:txnType,amount,desc,cat,source,date,note});save();closeModal('add-modal');renderHome();toast(txnType==='expense'?'&#8722; Expense added':'&#43; Income added',txnType==='expense'?'#ef4444':'#22c55e');checkBudget(cat);
+}
+function deleteTxn(id){const t=S.transactions.find(x=>x.id===id);if(!t||!confirm('Delete this transaction?'))return;function rev(src,amt,wasExp){if(src==='wallet'){if(wasExp)S.wallet+=amt;else S.wallet=Math.max(0,S.wallet-amt);}else if(src==='seylan'){if(wasExp)S.seylan+=amt;else S.seylan=Math.max(0,S.seylan-amt);}else{const c=S.cards.find(x=>'c'+x.id===src);if(c){if(wasExp)c.balance+=amt;else c.balance=Math.max(0,c.balance-amt);}}}rev(t.source,t.amount,t.type==='expense');S.transactions=S.transactions.filter(x=>x.id!==id);save();renderHome();renderHistory();toast('Deleted','var(--muted)');}
+function checkBudget(cat){const b=S.budgets.find(x=>x.cat===cat);if(!b)return;const now=new Date();const spent=S.transactions.filter(t=>t.type==='expense'&&t.cat===cat&&new Date(t.date).getMonth()===now.getMonth()&&new Date(t.date).getFullYear()===now.getFullYear()).reduce((s,t)=>s+t.amount,0);const pct=spent/b.limit;if(pct>=1)toast('&#128680; Budget exceeded: '+cat,'#ef4444');else if(pct>=0.8)toast('&#9888; 80% of '+cat+' budget used','#f59e0b');}
+
+// ═══ HISTORY ═══
+function renderHistory(){let txns=[...S.transactions];if(filter==='expense')txns=txns.filter(t=>t.type==='expense');else if(filter==='income')txns=txns.filter(t=>t.type==='income');else if(filter==='wallet')txns=txns.filter(t=>t.source==='wallet');else if(filter==='seylan')txns=txns.filter(t=>t.source==='seylan');document.getElementById('all-txn-list').innerHTML=txns.length?txns.map(txnHTML).join(''):'<div class="empty-state"><span class="ei">&#128205;</span><p>No transactions found.</p></div>';}
+function filterTxns(f,el){filter=f;document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderHistory();}
+
+// ═══ ANALYTICS ═══
+function renderAnalytics(){
+  const now=new Date();let txns=S.transactions.filter(t=>{const d=new Date(t.date);if(period==='month')return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();const wa=new Date(now);wa.setDate(wa.getDate()-7);return d>=wa;});
+  const exp=txns.filter(t=>t.type==='expense'),inc=txns.filter(t=>t.type==='income');const ts=exp.reduce((s,t)=>s+t.amount,0),ti=inc.reduce((s,t)=>s+t.amount,0);
+  document.getElementById('s-spent').textContent='LKR '+fmtS(ts);document.getElementById('s-income').textContent='LKR '+fmtS(ti);document.getElementById('s-avg').textContent='LKR '+fmtS(ts/Math.max(1,period==='month'?now.getDate():7));const net=ti-ts,sn=document.getElementById('s-net');sn.textContent='LKR '+fmtS(Math.abs(net));sn.style.color=net>=0?'#22c55e':'#ef4444';
+  const catT={};exp.forEach(t=>{catT[t.cat]=(catT[t.cat]||0)+t.amount;});const cats=Object.entries(catT).sort((a,b)=>b[1]-a[1]);
+  const dsvg=document.getElementById('donut-svg'),leg=document.getElementById('donut-legend');
+  if(!cats.length){dsvg.innerHTML='<circle cx="60" cy="60" r="48" fill="none" stroke="var(--surface2)" stroke-width="14"/><text x="60" y="64" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="Inter">No data</text>';leg.innerHTML='<div style="color:var(--muted);font-size:13px;">Add expenses to see breakdown</div>';}
+  else{const R=48,CX=60,CY=60,W=14,C=2*Math.PI*R;let off=0,p=`<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="var(--surface2)" stroke-width="${W}"/>`;cats.forEach(([cat,amt])=>{const col=(CATS[cat]||{color:'#64748b'}).color;const d=amt/ts*C;p+=`<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="${col}" stroke-width="${W}" stroke-dasharray="${d} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 ${CX} ${CY})"/>`;off+=d;});p+=`<text x="${CX}" y="${CY-5}" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="Inter">Spent</text><text x="${CX}" y="${CY+9}" text-anchor="middle" font-size="12" fill="var(--text)" font-weight="700" font-family="Space Grotesk">${fmtS(ts)}</text>`;dsvg.innerHTML=p;leg.innerHTML=cats.slice(0,5).map(([cat,amt])=>{const col=(CATS[cat]||{color:'#64748b'}).color;return`<div class="legend-item"><div class="legend-dot" style="background:${col}"></div><div class="legend-name">${cat}</div><div class="legend-pct">${Math.round(amt/ts*100)}%</div></div>`;}).join('');}
+  const bc=document.getElementById('bar-chart'),months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);const tot=S.transactions.filter(t=>t.type==='expense'&&new Date(t.date).getMonth()===d.getMonth()&&new Date(t.date).getFullYear()===d.getFullYear()).reduce((s,t)=>s+t.amount,0);months.push({lbl:d.toLocaleDateString('en-LK',{month:'short'}),tot});}
+  const mx=Math.max(...months.map(m=>m.tot),1);bc.innerHTML=months.map((m,i)=>{const h=Math.max(4,Math.round(m.tot/mx*100));const isnow=i===5;return`<div class="bar-col"><div class="bar" style="height:100px;background:var(--surface2)"><div class="bar-fill" style="height:${h}%;background:${isnow?'linear-gradient(to top,var(--accent),var(--accent2))':'var(--border)'}"></div></div><div class="bar-lbl">${m.lbl}</div></div>`;}).join('');
+}
+function setPeriod(p,el){period=p;document.querySelectorAll('.period-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderAnalytics();}
+
+// ═══ CARDS MGMT ═══
+function buildColorPicker(){const w=document.getElementById('card-color-picker');selColor=CARD_COLORS[0];w.innerHTML=CARD_COLORS.map((c,i)=>`<div class="cswatch${i===0?' sel':''}" style="background:${c}" onclick="pickColor('${c}',this)"></div>`).join('');}
+function pickColor(c,el){selColor=c;document.querySelectorAll('.cswatch').forEach(s=>s.classList.remove('sel'));el.classList.add('sel');}
+function addCard(){const nick=document.getElementById('card-nick').value.trim();const last4=document.getElementById('card-last4').value.trim();const balance=parseFloat(document.getElementById('card-balance').value)||0;if(!nick){toast('Enter a card nickname','#ef4444');return;}if(!/^\d{4}$/.test(last4)){toast('Enter exactly 4 digits','#ef4444');return;}if(S.cards.length>=2){toast('Max 2 extra cards reached','#f59e0b');return;}S.cards.push({id:Date.now(),nick,last4,balance,color:selColor});save();closeModal('card-modal');buildSourceSel();renderHome();renderSettingsBal();toast('&#128179; Card added!','#22c55e');document.getElementById('card-nick').value='';document.getElementById('card-last4').value='';document.getElementById('card-balance').value='';buildColorPicker();}
+function deleteCard(id){if(!confirm('Remove this card?'))return;S.cards=S.cards.filter(c=>c.id!==id);save();buildSourceSel();renderHome();renderSettingsBal();}
+
+// ═══ GOALS ═══
+function addGoal(){const name=document.getElementById('goal-name').value.trim();const target=parseFloat(document.getElementById('goal-target').value);const saved=parseFloat(document.getElementById('goal-saved-inp').value)||0;const emoji=document.getElementById('goal-emoji').value.trim()||'\uD83C\uDFAF';if(!name||!target||target<=0){toast('Fill in name and target','#ef4444');return;}S.goals.push({id:Date.now(),name,target,saved,emoji});save();closeModal('goal-modal');renderGoals();['goal-name','goal-target','goal-saved-inp','goal-emoji'].forEach(id=>document.getElementById(id).value='');toast('\uD83C\uDFAF Goal added!','#22c55e');}
+function addToGoal(id){const amt=parseFloat(prompt('Add to savings (LKR):'));if(!amt||amt<=0)return;const g=S.goals.find(x=>x.id===id);if(!g)return;g.saved=Math.min(g.target,g.saved+amt);save();renderGoals();toast('\uD83D\uDCB0 Savings updated!','#22c55e');}
+function deleteGoal(id){if(!confirm('Delete this goal?'))return;S.goals=S.goals.filter(x=>x.id!==id);save();renderGoals();}
+function renderGoals(){const list=document.getElementById('goals-list');if(!S.goals.length){list.innerHTML='<div class="empty-state"><span class="ei">\uD83C\uDFAF</span><p>No goals yet.<br>Add one below!</p></div>';renderHomeGoalCard();return;}list.innerHTML=S.goals.map(g=>{const pct=Math.min(100,Math.round(g.saved/g.target*100));const left=Math.max(0,g.target-g.saved);return`<div class="goal-card"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;"><div><div style="font-size:24px;margin-bottom:6px;">${g.emoji}</div><div style="font-size:15px;font-weight:600;">${g.name}</div><div style="font-size:12px;color:var(--muted);">${pct}% complete</div></div><div style="text-align:right;"><div style="font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;">LKR ${fmtS(g.saved)}</div><div style="font-size:11px;color:var(--muted);">of LKR ${fmt(g.target)}</div><button class="del-btn" onclick="deleteGoal(${g.id})" style="margin-top:4px;">\uD83D\uDDD1</button></div></div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div><div style="display:flex;justify-content:space-between;margin-top:8px;"><span style="font-size:12px;font-weight:600;color:var(--accent);">${pct}%</span><span style="font-size:12px;color:var(--muted);">${pct<100?'LKR '+fmt(left)+' to go':'\uD83C\uDF89 Reached!'}</span></div><button onclick="addToGoal(${g.id})" style="margin-top:12px;width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:12px;font-size:13px;cursor:pointer;font-family:Inter,sans-serif;">+ Add savings</button></div>`;}).join('');renderHomeGoalCard();}
+
+// ═══ BUDGETS ═══
+function addBudget(){const cat=document.getElementById('budget-cat').value;const limit=parseFloat(document.getElementById('budget-limit').value);if(!limit||limit<=0){toast('Enter a valid limit','#ef4444');return;}const idx=S.budgets.findIndex(b=>b.cat===cat);if(idx>=0)S.budgets[idx].limit=limit;else S.budgets.push({id:Date.now(),cat,limit});save();closeModal('budget-modal');renderBudgets();document.getElementById('budget-limit').value='';toast('\uD83D\uDCCA Budget set!','#22c55e');}
+function deleteBudget(id){if(!confirm('Delete this budget?'))return;S.budgets=S.budgets.filter(x=>x.id!==id);save();renderBudgets();}
+function renderBudgets(){const now=new Date();let tb=0,tu=0;const list=document.getElementById('budget-list');if(!S.budgets.length){list.innerHTML='<div class="empty-state"><span class="ei">\uD83D\uDCCA</span><p>No budgets yet.<br>Add one below!</p></div>';document.getElementById('total-budgeted').textContent='LKR 0';document.getElementById('total-used-label').textContent='Spent: LKR 0';renderHomeBudgetCard();return;}list.innerHTML=S.budgets.map(b=>{const info=CATS[b.cat]||CATS['Other'];const spent=S.transactions.filter(t=>t.type==='expense'&&t.cat===b.cat&&new Date(t.date).getMonth()===now.getMonth()&&new Date(t.date).getFullYear()===now.getFullYear()).reduce((s,t)=>s+t.amount,0);const pct=Math.min(100,Math.round(spent/b.limit*100));const fc=pct>=100?'bover':pct>=80?'bwarn':'bsafe';tb+=b.limit;tu+=spent;return`<div class="budget-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><div style="display:flex;align-items:center;gap:10px;"><div style="font-size:20px;">${info.icon}</div><div><div style="font-size:14px;font-weight:500;">${b.cat}</div><div style="font-size:11px;color:var(--muted);">This month</div></div></div><div style="text-align:right;"><div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:${pct>=100?'#ef4444':pct>=80?'#f59e0b':'var(--text)'}">LKR ${fmtS(spent)}</div><div style="font-size:11px;color:var(--muted);">of LKR ${fmtS(b.limit)}</div><button class="del-btn" onclick="deleteBudget(${b.id})">\uD83D\uDDD1</button></div></div><div class="budget-bar"><div class="budget-fill ${fc}" style="width:${pct}%"></div></div><div style="font-size:11px;color:var(--muted);margin-top:6px;text-align:right;">${pct}% used</div></div>`;}).join('');document.getElementById('total-budgeted').textContent='LKR '+fmt(tb);document.getElementById('total-used-label').textContent='Spent: LKR '+fmt(tu);renderHomeBudgetCard();}
+
+// ═══ SETTINGS ═══
+function renderSettingsBal(){const wrap=document.getElementById('balance-settings-list');const accounts=[{id:'wallet',label:'\uD83D\uDC5B Cash Wallet',balance:S.wallet},{id:'seylan',label:'\uD83C\uDFE6 Seylan \u00B7\u00B7 0708',balance:S.seylan},...S.cards.map(c=>({id:'c'+c.id,label:'\uD83D\uDCB3 '+c.nick+' \u00B7\u00B7'+c.last4,balance:c.balance}))];wrap.innerHTML=accounts.map(a=>`<div class="settings-item" onclick="openBalEdit('${a.id}','${a.label}')"><div class="settings-item-left">${a.label}</div><span style="font-size:13px;color:var(--muted);">LKR ${fmt(a.balance)}</span></div>`).join('');}
+function openBalEdit(target,label){balTarget=target;document.getElementById('bal-title').textContent='Update \u2014 '+label;document.getElementById('bal-input').value='';openModal('balance-modal');}
+function saveBalance(){const val=parseFloat(document.getElementById('bal-input').value);if(isNaN(val)||val<0){toast('Enter a valid amount','#ef4444');return;}if(balTarget==='wallet')S.wallet=val;else if(balTarget==='seylan')S.seylan=val;else{const c=S.cards.find(x=>'c'+x.id===balTarget);if(c)c.balance=val;}save();closeModal('balance-modal');renderHome();renderSettingsBal();toast('\u2705 Balance updated!','#22c55e');}
+function changeName(){const n=document.getElementById('new-name-inp').value.trim();if(!n){toast('Enter a name','#ef4444');return;}S.name=n;save();udGreet();closeModal('name-modal');document.getElementById('new-name-inp').value='';toast('\uD83D\uDC64 Name updated!','#22c55e');}
+function changePIN(){const old=document.getElementById('old-pin').value;const np=document.getElementById('new-pin').value;const cp=document.getElementById('confirm-pin').value;if(old!==S.pin){toast('Current PIN is wrong','#ef4444');return;}if(!/^\d{4}$/.test(np)){toast('PIN must be 4 digits','#ef4444');return;}if(np!==cp){toast('PINs don\'t match','#ef4444');return;}S.pin=np;save();closeModal('pin-change-modal');['old-pin','new-pin','confirm-pin'].forEach(id=>document.getElementById(id).value='');toast('\uD83D\uDD12 PIN changed!','#22c55e');}
+function exportData(){const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='flow_backup_'+todayStr()+'.json';a.click();toast('\uD83D\uDCE4 Exported!','#22c55e');}
+function clearAllData(){if(!confirm('Delete ALL data? Cannot be undone.'))return;const{name,pin,theme}=S;S={...DS,name,pin,theme,cards:[]};save();renderHome();renderSettingsBal();buildSourceSel();toast('\uD83D\uDDD1 Data cleared','var(--muted)');}
+
+// ═══ PWA INLINE ═══
+</script>
+</body>
+</html>
